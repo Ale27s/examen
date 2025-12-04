@@ -212,6 +212,7 @@ function Aplicaciones() {
   </div>
 );
 
+
 }
 
 export default Aplicaciones;
