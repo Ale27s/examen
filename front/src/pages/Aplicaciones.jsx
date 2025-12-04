@@ -72,150 +72,158 @@ function Aplicaciones() {
       {/* TÍTULO */}
       <h2 className="fw-bold mb-4">Aplicaciones de Vacunas</h2>
 
-      {/* FORMULARIO */}
-      <div className="card shadow-sm mb-4 border-0">
-        <div className="card-header bg-primary text-white">
-          <strong>{form.id_aplicacion ? "Editar Aplicación" : "Registrar Nueva Aplicación"}</strong>
+      <div className="row g-4">
+        {/* FORMULARIO */}
+        <div className="col-12 col-xl-4 col-lg-5">
+          <div className="card shadow-sm h-100 border-0">
+            <div className="card-header bg-primary text-white">
+              <strong>{form.id_aplicacion ? "Editar Aplicación" : "Registrar Nueva Aplicación"}</strong>
+            </div>
+
+            <div className="card-body">
+              <form onSubmit={guardar}>
+
+                {/* Niño */}
+                <label className="fw-semibold">Niño</label>
+                <select
+                  className="form-control mb-3"
+                  value={form.nino}
+                  onChange={(e) => setForm({ ...form, nino: e.target.value })}
+                  required
+                >
+                  <option value="">Seleccione</option>
+                  {ninos.map((n) => (
+                    <option key={n.id_nino} value={n.id_nino}>
+                      {n.nombre} {n.apellido}
+                    </option>
+                  ))}
+                </select>
+
+                {/* Dosis */}
+                <label className="fw-semibold">Dosis</label>
+                <select
+                  className="form-control mb-3"
+                  value={form.dosis}
+                  onChange={(e) => setForm({ ...form, dosis: e.target.value })}
+                  required
+                >
+                  <option value="">Seleccione</option>
+                  {dosis.map((d) => (
+                    <option key={d.id_dosis} value={d.id_dosis}>
+                      {d.vacuna_nombre} — {d.nombre}
+                    </option>
+                  ))}
+                </select>
+
+                {/* Centro */}
+                <label className="fw-semibold">Centro de Salud</label>
+                <select
+                  className="form-control mb-3"
+                  value={form.centro}
+                  onChange={(e) => setForm({ ...form, centro: e.target.value })}
+                  required
+                >
+                  <option value="">Seleccione</option>
+                  {centros.map((c) => (
+                    <option key={c.id_centro} value={c.id_centro}>
+                      {c.nombre}
+                    </option>
+                  ))}
+                </select>
+
+                {/* Fecha */}
+                <label className="fw-semibold">Fecha de Aplicación</label>
+                <input
+                  type="date"
+                  className="form-control mb-3"
+                  value={form.fecha_aplicacion}
+                  onChange={(e) => setForm({ ...form, fecha_aplicacion: e.target.value })}
+                  required
+                />
+
+                {/* Profesional */}
+                <label className="fw-semibold">Profesional</label>
+                <input
+                  className="form-control mb-4"
+                  placeholder="Nombre del profesional"
+                  value={form.profesional}
+                  onChange={(e) => setForm({ ...form, profesional: e.target.value })}
+                  required
+                />
+
+                <button className="btn btn-primary px-4">
+                  {form.id_aplicacion ? "Actualizar" : "Guardar"}
+                </button>
+
+                {form.id_aplicacion && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary ms-2 px-4"
+                    onClick={resetForm}
+                  >
+                    Cancelar
+                  </button>
+                )}
+              </form>
+            </div>
+          </div>
         </div>
 
-        <div className="card-body">
-          <form onSubmit={guardar}>
+        {/* TABLA */}
+        <div className="col-12 col-xl-8 col-lg-7">
+          <div className="card shadow-sm border-0 h-100">
+            <div className="card-header bg-dark text-white">
+              <strong>Listado de Aplicaciones</strong>
+            </div>
 
-            {/* Niño */}
-            <label className="fw-semibold">Niño</label>
-            <select
-              className="form-control mb-3"
-              value={form.nino}
-              onChange={(e) => setForm({ ...form, nino: e.target.value })}
-              required
-            >
-              <option value="">Seleccione</option>
-              {ninos.map((n) => (
-                <option key={n.id_nino} value={n.id_nino}>
-                  {n.nombre} {n.apellido}
-                </option>
-              ))}
-            </select>
+            <div className="card-body p-0">
+              <div className="table-responsive">
+                <table className="table table-striped table-hover mb-0">
+                  <thead className="table-light">
+                    <tr>
+                      <th>Niño</th>
+                      <th>Vacuna</th>
+                      <th>Dosis</th>
+                      <th>Centro</th>
+                      <th>Fecha</th>
+                      <th>Profesional</th>
+                      <th className="text-center">Acciones</th>
+                    </tr>
+                  </thead>
 
-            {/* Dosis */}
-            <label className="fw-semibold">Dosis</label>
-            <select
-              className="form-control mb-3"
-              value={form.dosis}
-              onChange={(e) => setForm({ ...form, dosis: e.target.value })}
-              required
-            >
-              <option value="">Seleccione</option>
-              {dosis.map((d) => (
-                <option key={d.id_dosis} value={d.id_dosis}>
-                  {d.vacuna_nombre} — {d.nombre}
-                </option>
-              ))}
-            </select>
+                  <tbody>
+                    {aplicaciones.map((a) => (
+                      <tr key={a.id_aplicacion}>
+                        <td>{a.nino_nombre}</td>
+                        <td>{a.vacuna}</td>
+                        <td>{a.dosis_nombre}</td>
+                        <td>{a.centro}</td>
+                        <td>{a.fecha_aplicacion}</td>
+                        <td>{a.profesional}</td>
 
-            {/* Centro */}
-            <label className="fw-semibold">Centro de Salud</label>
-            <select
-              className="form-control mb-3"
-              value={form.centro}
-              onChange={(e) => setForm({ ...form, centro: e.target.value })}
-              required
-            >
-              <option value="">Seleccione</option>
-              {centros.map((c) => (
-                <option key={c.id_centro} value={c.id_centro}>
-                  {c.nombre}
-                </option>
-              ))}
-            </select>
+                        <td className="text-center">
+                          <button
+                            className="btn btn-warning btn-sm me-2"
+                            onClick={() => editar(a)}
+                          >
+                            Editar
+                          </button>
 
-            {/* Fecha */}
-            <label className="fw-semibold">Fecha de Aplicación</label>
-            <input
-              type="date"
-              className="form-control mb-3"
-              value={form.fecha_aplicacion}
-              onChange={(e) => setForm({ ...form, fecha_aplicacion: e.target.value })}
-              required
-            />
+                          <button
+                            className="btn btn-danger btn-sm"
+                            onClick={() => eliminar(a.id_aplicacion)}
+                          >
+                            Eliminar
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
 
-            {/* Profesional */}
-            <label className="fw-semibold">Profesional</label>
-            <input
-              className="form-control mb-4"
-              placeholder="Nombre del profesional"
-              value={form.profesional}
-              onChange={(e) => setForm({ ...form, profesional: e.target.value })}
-              required
-            />
-
-            <button className="btn btn-primary px-4">
-              {form.id_aplicacion ? "Actualizar" : "Guardar"}
-            </button>
-
-            {form.id_aplicacion && (
-              <button
-                type="button"
-                className="btn btn-secondary ms-2 px-4"
-                onClick={resetForm}
-              >
-                Cancelar
-              </button>
-            )}
-          </form>
-        </div>
-      </div>
-
-      {/* TABLA */}
-      <div className="card shadow-sm border-0">
-        <div className="card-header bg-dark text-white">
-          <strong>Listado de Aplicaciones</strong>
-        </div>
-
-        <div className="card-body p-0">
-          <table className="table table-striped table-hover mb-0">
-            <thead className="table-light">
-              <tr>
-                <th>Niño</th>
-                <th>Vacuna</th>
-                <th>Dosis</th>
-                <th>Centro</th>
-                <th>Fecha</th>
-                <th>Profesional</th>
-                <th className="text-center">Acciones</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {aplicaciones.map((a) => (
-                <tr key={a.id_aplicacion}>
-                  <td>{a.nino_nombre}</td>
-                  <td>{a.vacuna}</td>
-                  <td>{a.dosis_nombre}</td>
-                  <td>{a.centro}</td>
-                  <td>{a.fecha_aplicacion}</td>
-                  <td>{a.profesional}</td>
-
-                  <td className="text-center">
-                    <button
-                      className="btn btn-warning btn-sm me-2"
-                      onClick={() => editar(a)}
-                    >
-                      Editar
-                    </button>
-
-                    <button
-                      className="btn btn-danger btn-sm"
-                      onClick={() => eliminar(a.id_aplicacion)}
-                    >
-                      Eliminar
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-
-          </table>
+                </table>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
