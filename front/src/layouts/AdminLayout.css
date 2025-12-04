@@ -9,10 +9,12 @@
 
 .content {
   margin-left: 240px;
-  background: #f7f9fc;
+  padding: 70px 40px;
+  width: 1650px;  /* 🟢 Esto expande el contenido */
   min-height: 100vh;
-  width: calc(100% - 240px); /* hace que tome el 100% restante */
+  background: #f7f9fc;
 }
+
 
 
 .nav-link {
